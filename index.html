@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hack Services</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Orbitron', sans-serif;
+      background-color: #000;
+      color: #0ff;
+      overflow-x: hidden;
+    }canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.container {
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 40px;
+  background: linear-gradient(to right, #ff00ff, #00ffff, #ff00ff);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 2s linear infinite;
+}
+
+.service {
+  border: 1px solid #0ff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: rgba(0,0,0,0.5);
+  animation: pulse 1s infinite;
+}
+
+.service h3, .service p {
+  margin: 0;
+  background: linear-gradient(to right, #00ffff, #ff00ff, #00ffff);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 1s linear infinite;
+}
+
+@keyframes shine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 1px #0ff; }
+  100% { box-shadow: 0 0 px #0ff, 0 0 30px #0ff; }
+}
+
+  </style>
+</head>
+<body>
+  <canvas id="fire"></canvas>
+  <div class="container">
+    <h1>HACKING LIST</h1>
+    <div class="service">
+  <h3>Facebook Account Hack</h3>
+  <p>Price: Rs. 3000</p>
+</div>
+<div class="service">
+  <h3>Instagram Account Hack</h3>
+  <p>Price: Rs. 3500</p>
+</div>
+<div class="service">
+  <h3>WhatsApp Chat Hack</h3>
+  <p>Price: Rs. 4000</p>
+</div>
+<div class="service">
+  <h3>Snapchat Account Hack</h3>
+  <p>Price: Rs. 2000</p>
+</div>
+<div class="service">
+  <h3>Pubg Account Hack</h3>
+  <p>Price: Rs. 2500</p>
+</div>
+<div class="service">
+  <h3>Gmail Account Hack</h3>
+  <p>Price: Rs. 3000</p>
+</div>
+<div class="service">
+  <h3>Telegram Account Hack</h3>
+  <p>Price: Rs. 2000</p>
+</div>
+<div class="service">
+  <h3>TikTok Account Hack</h3>
+  <p>Price: Rs. 2500</p>
+</div>
+<div class="service">
+  <h3>Mobile Call Record Access</h3>
+  <p>Price: Rs. 2200</p>
+</div>
+<div class="service">
+  <h3>Live GPS Tracking</h3>
+  <p>Price: Rs. 4000</p>
+</div>
+<div class="service">
+  <h3>Gmail Account Hack</h3>
+  <p>Price: Rs. 3000</p>
+</div>
+<div class="service">
+  <h3>Mobile Camera Access</h3>
+  <p>Price: Rs. 2000</p>
+</div>
+<div class="service">
+  <h3>SIM Cloning</h3>
+  <p>Price: Rs. 4500</p>
+</div>
+<div class="service">
+  <h3>Phone Gallery Access</h3>
+  <p>Price: Rs. 3000</p>
+</div>
+<div class="service">
+  <h3>Full Device Hack</h3>
+  <p>Price: Rs. 5000</p>
+</div>
+
+  </div>  <script>
+    const canvas = document.getElementById("fire");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const flames = [];
+
+    class Flame {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + Math.random() * 10;
+        this.radius = Math.random() * 10 + 2;
+        this.speed = Math.random() * 10 + 0.5;
+        this.alpha = 10;
+        this.color = `hsl(${Math.random() * 60}, 100%, 50%)`;
+      }
+      update() {
+        this.y -= this.speed;
+        this.alpha -= 0.01;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (Math.random() < 0.3) flames.push(new Flame());
+      flames.forEach((f, i) => {
+        f.update();
+        f.draw();
+        if (f.alpha <= 0) flames.splice(i, 1);
+      });
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script></body>
+</html>
